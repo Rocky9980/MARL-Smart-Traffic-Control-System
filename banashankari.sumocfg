@@ -1,0 +1,6 @@
+<configuration>
+    <input>
+        <net-file value="banashankari.net.xml"/>
+        <route-files value="banashankari.rou.xml"/>
+    </input>
+</configuration>

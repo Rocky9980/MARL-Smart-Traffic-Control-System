@@ -1,0 +1,24 @@
+<routes>
+    <vType id="car" vClass="passenger" emissionClass="HBEFA3/PC_G_EU4" 
+           guiShape="passenger" color="1,1,0" /> <vType id="motorcycle" vClass="motorcycle" emissionClass="HBEFA3/PC_G_EU4" 
+           guiShape="motorcycle" color="0,1,0" accel="3.0" length="2.5" minGap="1.0" /> <vType id="truck" vClass="truck" emissionClass="HBEFA3/HDV_D_EU5" 
+           guiShape="truck" color="0,0,1" accel="1.0" length="12.0" minGap="3.0" /> <vType id="bus" vClass="bus" emissionClass="HBEFA3/HDV_D_EU5" 
+           guiShape="bus" color="1,0,0" accel="1.2" length="18.0" minGap="3.0" /> <flow id="flow_cars_1" type="car" begin="0" end="3600" vehsPerHour="300" 
+          from="328774394#0" to="173153088#3" />
+          
+    <flow id="flow_bikes_1" type="motorcycle" begin="0" end="3600" vehsPerHour="600" 
+          from="328774394#0" to="173153088#3" />
+    
+    <flow id="flow_cars_2" type="car" begin="0" end="3600" vehsPerHour="250" 
+          from="173153089" to="462900086#8" />
+
+    <flow id="flow_bus_1" type="bus" begin="0" end="3600" vehsPerHour="30" 
+          from="1222891447#6" to="41189494#14" />
+    
+    <flow id="flow_truck_1" type="truck" begin="0" end="3600" vehsPerHour="40" 
+          from="173153089" to="173153088#3" />
+
+    <flow id="flow_bikes_2" type="motorcycle" begin="0" end="3600" vehsPerHour="400" 
+          from="1222891447#6" to="462900086#8" />
+
+</routes>
