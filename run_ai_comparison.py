@@ -15,7 +15,7 @@ config_file = "banashankari.sumocfg"
 
 # 🔴 ENTER YOUR VAC RESULTS HERE 🔴
 # (The number you got from the previous script)
-VAC_TOTAL_ACCUMULATED_WAITING_TIME = 3958081.00 
+VAC_TOTAL_ACCUMULATED_WAITING_TIME = 3840563.00 
 
 # ==========================================
 # 3. SETUP SIMULATION
@@ -43,7 +43,20 @@ ai_accumulated_waiting_time = 0
 step = 0
 
 while not done and not truncated:
+    
+    # --- 🛑 ADDED: STOP AT 3600 SECONDS (1 HOUR) 🛑 ---
+    # We check the real simulation time to ensure fair comparison
+    try:
+        current_time = traci.simulation.getTime()
+        if current_time >= 3600:
+            print(f"⏰ Time limit reached ({current_time}s). Stopping simulation.")
+            break
+    except:
+        pass
+    # --------------------------------------------------
+
     # 1. AI Predicts Action
+    # deterministic=True ensures the model uses its best learned path
     action, _states = model.predict(obs, deterministic=True)
     
     # 2. Step the Environment
@@ -54,6 +67,7 @@ while not done and not truncated:
     # so the comparison is fair.
     try:
         vehicle_ids = traci.vehicle.getIDList()
+        # Sum waiting time of ALL vehicles currently in the map
         step_waiting = sum([traci.vehicle.getWaitingTime(vid) for vid in vehicle_ids])
         ai_accumulated_waiting_time += step_waiting
     except Exception:
